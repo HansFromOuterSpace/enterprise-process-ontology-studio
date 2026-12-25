@@ -1,0 +1,229 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix epos: <https://w3id.org/epos/ontology/v5#> .
+@prefix bpmn202: <https://w3id.org/epos/bpmn202#> .
+
+<https://w3id.org/epos/ontology/v5> a owl:Ontology ; rdfs:label "EPOS v5.1 Ontology (dexpi-pid-fmea)" ; owl:versionInfo "5.1" .
+
+epos:Project_Umbrella a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "Project_Umbrella" .
+epos:Process_Group a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "Process_Group" .
+epos:Process a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "Process" .
+epos:Gateways a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "Gateways" .
+epos:Events a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "Events" .
+epos:Activities a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "Activities" .
+epos:Data a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "Data" .
+epos:Artifacts a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "Artifacts" .
+epos:Swimlanes a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "Swimlanes" .
+epos:ConnectingObjects a owl:Class ; rdfs:subClassOf owl:Thing ; rdfs:label "ConnectingObjects" .
+epos:BaseElement a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:FlowElement a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:FlowNode a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:Activity a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:Event a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:Gateway a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:BoundaryEvent a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:SubProcess a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:CallableElement a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:Collaboration a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:Participant a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:ParticipantMultiplicity a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:InteractionNode a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:LaneSet a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:Association a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:EventDefinition a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:TimerEventDefinition a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:ErrorEventDefinition a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:EscalationEventDefinition a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:CompensateEventDefinition a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:DataState a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:ResourceRole a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:Resource a owl:Class ; rdfs:subClassOf owl:Thing .
+epos:PortfolioContainer a owl:Class ; rdfs:subClassOf epos:Project_Umbrella ; rdfs:label "PortfolioContainer" .
+epos:DomainGroup a owl:Class ; rdfs:subClassOf epos:Process_Group ; rdfs:label "DomainGroup" .
+epos:ExecutableProcess a owl:Class ; rdfs:subClassOf epos:Process ; rdfs:label "ExecutableProcess" .
+epos:Gateway a owl:Class ; rdfs:subClassOf epos:Gateways ; rdfs:label "Gateway" .
+epos:StartEvent a owl:Class ; rdfs:subClassOf epos:Events ; rdfs:label "StartEvent" .
+epos:IntermediateCatchEvent a owl:Class ; rdfs:subClassOf epos:Events ; rdfs:label "IntermediateCatchEvent" .
+epos:IntermediateThrowEvent a owl:Class ; rdfs:subClassOf epos:Events ; rdfs:label "IntermediateThrowEvent" .
+epos:BoundaryEvent a owl:Class ; rdfs:subClassOf epos:Events ; rdfs:label "BoundaryEvent" .
+epos:EndEvent a owl:Class ; rdfs:subClassOf epos:Events ; rdfs:label "EndEvent" .
+epos:Task a owl:Class ; rdfs:subClassOf epos:Activities ; rdfs:label "Task" .
+epos:SubProcess a owl:Class ; rdfs:subClassOf epos:Activities ; rdfs:label "SubProcess" .
+epos:CallActivity a owl:Class ; rdfs:subClassOf epos:Activities ; rdfs:label "CallActivity" .
+epos:DataElement a owl:Class ; rdfs:subClassOf epos:Data ; rdfs:label "DataElement" .
+epos:Artifact a owl:Class ; rdfs:subClassOf epos:Artifacts ; rdfs:label "Artifact" .
+epos:Swimlane a owl:Class ; rdfs:subClassOf epos:Swimlanes ; rdfs:label "Swimlane" .
+epos:Flow a owl:Class ; rdfs:subClassOf epos:ConnectingObjects ; rdfs:label "Flow" .
+epos:ProjectUmbrella a owl:Class ; rdfs:subClassOf epos:PortfolioContainer ; epos:mappingStatus "EPOS_Tool" .
+epos:ProcessGroup a owl:Class ; rdfs:subClassOf epos:DomainGroup ; epos:mappingStatus "EPOS_Tool" .
+epos:BpmnProcess a owl:Class ; rdfs:subClassOf epos:ExecutableProcess ; epos:mappingStatus "EPOS_Tool" .
+epos:ExclusiveGateway a owl:Class ; rdfs:subClassOf epos:Gateway ; epos:mappingStatus "BPMN_2.0.2" .
+epos:InclusiveGateway a owl:Class ; rdfs:subClassOf epos:Gateway ; epos:mappingStatus "BPMN_2.0.2" .
+epos:ParallelGateway a owl:Class ; rdfs:subClassOf epos:Gateway ; epos:mappingStatus "BPMN_2.0.2" .
+epos:EventBasedGateway a owl:Class ; rdfs:subClassOf epos:Gateway ; epos:mappingStatus "BPMN_2.0.2" .
+epos:ComplexGateway a owl:Class ; rdfs:subClassOf epos:Gateway ; epos:mappingStatus "BPMN_2.0.2" .
+epos:NoneStartEvent a owl:Class ; rdfs:subClassOf epos:StartEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:MessageStartEvent a owl:Class ; rdfs:subClassOf epos:StartEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:TimerStartEvent a owl:Class ; rdfs:subClassOf epos:StartEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:ConditionalStartEvent a owl:Class ; rdfs:subClassOf epos:StartEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:SignalStartEvent a owl:Class ; rdfs:subClassOf epos:StartEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:MessageCatchEvent a owl:Class ; rdfs:subClassOf epos:IntermediateCatchEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:TimerCatchEvent a owl:Class ; rdfs:subClassOf epos:IntermediateCatchEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:ConditionalCatchEvent a owl:Class ; rdfs:subClassOf epos:IntermediateCatchEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:LinkCatchEvent a owl:Class ; rdfs:subClassOf epos:IntermediateCatchEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:SignalCatchEvent a owl:Class ; rdfs:subClassOf epos:IntermediateCatchEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:NoneThrowEvent a owl:Class ; rdfs:subClassOf epos:IntermediateThrowEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:MessageThrowEvent a owl:Class ; rdfs:subClassOf epos:IntermediateThrowEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:EscalationThrowEvent a owl:Class ; rdfs:subClassOf epos:IntermediateThrowEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:LinkThrowEvent a owl:Class ; rdfs:subClassOf epos:IntermediateThrowEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:CompensationThrowEvent a owl:Class ; rdfs:subClassOf epos:IntermediateThrowEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:SignalThrowEvent a owl:Class ; rdfs:subClassOf epos:IntermediateThrowEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:InterruptingTimerBoundaryEvent a owl:Class ; rdfs:subClassOf epos:BoundaryEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:NonInterruptingTimerBoundaryEvent a owl:Class ; rdfs:subClassOf epos:BoundaryEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:ErrorBoundaryEvent a owl:Class ; rdfs:subClassOf epos:BoundaryEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:EscalationBoundaryEvent a owl:Class ; rdfs:subClassOf epos:BoundaryEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:CancelBoundaryEvent a owl:Class ; rdfs:subClassOf epos:BoundaryEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:CompensationBoundaryEvent a owl:Class ; rdfs:subClassOf epos:BoundaryEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:SignalBoundaryEvent a owl:Class ; rdfs:subClassOf epos:BoundaryEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:NoneEndEvent a owl:Class ; rdfs:subClassOf epos:EndEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:MessageEndEvent a owl:Class ; rdfs:subClassOf epos:EndEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:EscalationEndEvent a owl:Class ; rdfs:subClassOf epos:EndEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:ErrorEndEvent a owl:Class ; rdfs:subClassOf epos:EndEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:CancelEndEvent a owl:Class ; rdfs:subClassOf epos:EndEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:CompensationEndEvent a owl:Class ; rdfs:subClassOf epos:EndEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:SignalEndEvent a owl:Class ; rdfs:subClassOf epos:EndEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:TerminateEndEvent a owl:Class ; rdfs:subClassOf epos:EndEvent ; epos:mappingStatus "BPMN_2.0.2" .
+epos:AbstractTask a owl:Class ; rdfs:subClassOf epos:Task ; epos:mappingStatus "BPMN_2.0.2" .
+epos:UserTask a owl:Class ; rdfs:subClassOf epos:Task ; epos:mappingStatus "BPMN_2.0.2" .
+epos:ServiceTask a owl:Class ; rdfs:subClassOf epos:Task ; epos:mappingStatus "BPMN_2.0.2" .
+epos:ScriptTask a owl:Class ; rdfs:subClassOf epos:Task ; epos:mappingStatus "BPMN_2.0.2" .
+epos:BusinessRuleTask a owl:Class ; rdfs:subClassOf epos:Task ; epos:mappingStatus "BPMN_2.0.2" .
+epos:ManualTask a owl:Class ; rdfs:subClassOf epos:Task ; epos:mappingStatus "BPMN_2.0.2" .
+epos:SendTask a owl:Class ; rdfs:subClassOf epos:Task ; epos:mappingStatus "BPMN_2.0.2" .
+epos:ReceiveTask a owl:Class ; rdfs:subClassOf epos:Task ; epos:mappingStatus "BPMN_2.0.2" .
+epos:EmbeddedSubProcess a owl:Class ; rdfs:subClassOf epos:SubProcess ; epos:mappingStatus "BPMN_2.0.2" .
+epos:EventSubProcess a owl:Class ; rdfs:subClassOf epos:SubProcess ; epos:mappingStatus "BPMN_2.0.2" .
+epos:TransactionSubProcess a owl:Class ; rdfs:subClassOf epos:SubProcess ; epos:mappingStatus "BPMN_2.0.2" .
+epos:AdHocSubProcess a owl:Class ; rdfs:subClassOf epos:SubProcess ; epos:mappingStatus "BPMN_2.0.2" .
+epos:DataObjectReference a owl:Class ; rdfs:subClassOf epos:DataElement ; epos:mappingStatus "BPMN_2.0.2" .
+epos:DataStoreReference a owl:Class ; rdfs:subClassOf epos:DataElement ; epos:mappingStatus "BPMN_2.0.2" .
+epos:TextAnnotation a owl:Class ; rdfs:subClassOf epos:Artifact ; epos:mappingStatus "BPMN_2.0.2" .
+epos:ParticipantPool a owl:Class ; rdfs:subClassOf epos:Swimlane ; epos:mappingStatus "BPMN_2.0.2" .
+epos:Lane a owl:Class ; rdfs:subClassOf epos:Swimlane ; epos:mappingStatus "BPMN_2.0.2" .
+epos:SequenceFlow a owl:Class ; rdfs:subClassOf epos:Flow ; epos:mappingStatus "BPMN_2.0.2" .
+epos:MessageFlow a owl:Class ; rdfs:subClassOf epos:Flow ; epos:mappingStatus "BPMN_2.0.2" .
+
+epos:containsProcessGroup a owl:ObjectProperty, owl:AsymmetricProperty, owl:IrreflexiveProperty ; rdfs:domain epos:ProjectUmbrella ; rdfs:range epos:ProcessGroup ; owl:inverseOf epos:isContainedInProjectUmbrella .
+epos:isContainedInProjectUmbrella a owl:ObjectProperty, owl:FunctionalProperty, owl:AsymmetricProperty ; rdfs:domain epos:ProcessGroup ; rdfs:range epos:ProjectUmbrella ; owl:inverseOf epos:containsProcessGroup .
+epos:containsProcess a owl:ObjectProperty, owl:AsymmetricProperty, owl:IrreflexiveProperty ; rdfs:domain epos:ProcessGroup ; rdfs:range epos:BpmnProcess ; owl:inverseOf epos:belongsToProcessGroup .
+epos:belongsToProcessGroup a owl:ObjectProperty, owl:AsymmetricProperty ; rdfs:domain epos:BpmnProcess ; rdfs:range epos:ProcessGroup ; owl:inverseOf epos:containsProcess .
+epos:hasFlowElement a owl:ObjectProperty, owl:AsymmetricProperty ; rdfs:domain epos:BpmnProcess ; rdfs:range epos:FlowElement ; owl:inverseOf epos:isFlowElementOf .
+epos:isFlowElementOf a owl:ObjectProperty, owl:AsymmetricProperty ; rdfs:domain epos:FlowElement ; rdfs:range epos:BpmnProcess ; owl:inverseOf epos:hasFlowElement .
+epos:hasLaneSet a owl:ObjectProperty, owl:FunctionalProperty, owl:AsymmetricProperty ; rdfs:domain epos:BpmnProcess ; rdfs:range epos:LaneSet ; owl:inverseOf epos:laneSetOfProcess .
+epos:hasLane a owl:ObjectProperty, owl:AsymmetricProperty ; rdfs:domain epos:LaneSet ; rdfs:range epos:Lane ; owl:inverseOf epos:inLaneSet .
+epos:hasChildLaneSet a owl:ObjectProperty, owl:AsymmetricProperty ; rdfs:domain epos:Lane ; rdfs:range epos:LaneSet ; owl:inverseOf epos:parentLaneOf .
+epos:flowsNodeRef a owl:ObjectProperty ; rdfs:domain epos:Lane ; rdfs:range epos:FlowNode ; owl:inverseOf epos:assignedToLane .
+epos:assignedToLane a owl:ObjectProperty ; rdfs:domain epos:FlowNode ; rdfs:range epos:Lane ; owl:inverseOf epos:flowsNodeRef .
+epos:hasParticipant a owl:ObjectProperty, owl:AsymmetricProperty ; rdfs:domain epos:Collaboration ; rdfs:range epos:Participant ; owl:inverseOf epos:participantInCollaboration .
+epos:participantProcessRef a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain epos:Participant ; rdfs:range epos:BpmnProcess .
+epos:hasSourceRef a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain epos:SequenceFlow ; rdfs:range epos:FlowNode ; owl:inverseOf epos:hasOutgoingSequenceFlow .
+epos:hasTargetRef a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain epos:SequenceFlow ; rdfs:range epos:FlowNode ; owl:inverseOf epos:hasIncomingSequenceFlow .
+epos:hasOutgoingSequenceFlow a owl:ObjectProperty, owl:AsymmetricProperty ; rdfs:domain epos:FlowNode ; rdfs:range epos:SequenceFlow ; owl:inverseOf epos:hasSourceRef .
+epos:hasIncomingSequenceFlow a owl:ObjectProperty, owl:AsymmetricProperty ; rdfs:domain epos:FlowNode ; rdfs:range epos:SequenceFlow ; owl:inverseOf epos:hasTargetRef .
+epos:hasDefaultSequenceFlow a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain epos:Gateway ; rdfs:range epos:SequenceFlow .
+epos:hasMessageSource a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain epos:MessageFlow ; rdfs:range epos:InteractionNode .
+epos:hasMessageTarget a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain epos:MessageFlow ; rdfs:range epos:InteractionNode .
+epos:hasAssociationSource a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain epos:Association ; rdfs:range epos:BaseElement .
+epos:hasAssociationTarget a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain epos:Association ; rdfs:range epos:BaseElement .
+epos:hasBoundaryEvent a owl:ObjectProperty, owl:InverseFunctionalProperty ; rdfs:domain epos:Activity ; rdfs:range epos:BoundaryEvent ; owl:inverseOf epos:attachedToActivity .
+epos:attachedToActivity a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain epos:BoundaryEvent ; rdfs:range epos:Activity ; owl:inverseOf epos:hasBoundaryEvent .
+epos:hasEventDefinition a owl:ObjectProperty ; rdfs:domain epos:Event ; rdfs:range epos:EventDefinition .
+epos:calledElementRef a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain epos:CallActivity ; rdfs:range epos:CallableElement .
+epos:compensatesActivity a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain epos:CompensateEventDefinition ; rdfs:range epos:Activity .
+epos:readsDataObject a owl:ObjectProperty ; rdfs:domain epos:Activity ; rdfs:range epos:DataObjectReference .
+epos:writesDataObject a owl:ObjectProperty ; rdfs:domain epos:Activity ; rdfs:range epos:DataObjectReference .
+epos:hasDataState a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain epos:DataObjectReference ; rdfs:range epos:DataState .
+epos:hasPerformer a owl:ObjectProperty ; rdfs:domain epos:Activity ; rdfs:range epos:ResourceRole .
+epos:hasResourceRef a owl:ObjectProperty, owl:FunctionalProperty ; rdfs:domain epos:ResourceRole ; rdfs:range epos:Resource .
+
+epos:bpmnId a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:BaseElement ; rdfs:range xsd:string .
+epos:bpmnName a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:BaseElement ; rdfs:range xsd:string .
+epos:documentationText a owl:DatatypeProperty ; rdfs:domain epos:BaseElement ; rdfs:range xsd:string .
+epos:eposVersion a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:BaseElement ; rdfs:range xsd:string .
+epos:mappingStatus a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:BaseElement ; rdfs:range xsd:string .
+epos:isExecutable a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:BpmnProcess ; rdfs:range xsd:boolean .
+epos:processType a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:BpmnProcess ; rdfs:range xsd:string .
+epos:gatewayDirection a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:Gateway ; rdfs:range xsd:string .
+epos:conditionExpression a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:SequenceFlow ; rdfs:range xsd:string .
+epos:associationDirection a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:Association ; rdfs:range xsd:string .
+epos:isInterrupting a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:BoundaryEvent ; rdfs:range xsd:boolean .
+epos:triggeredByEvent a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:SubProcess ; rdfs:range xsd:boolean .
+epos:isForCompensation a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:Activity ; rdfs:range xsd:boolean .
+epos:loopCharacteristicsType a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:Activity ; rdfs:range xsd:string .
+epos:completionCondition a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:AdHocSubProcess ; rdfs:range xsd:string .
+epos:adHocOrdering a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:AdHocSubProcess ; rdfs:range xsd:string .
+epos:implementationType a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:ServiceTask ; rdfs:range xsd:string .
+epos:scriptFormat a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:ScriptTask ; rdfs:range xsd:string .
+epos:isCollection a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:DataObjectReference ; rdfs:range xsd:boolean .
+epos:textAnnotationBody a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:TextAnnotation ; rdfs:range xsd:string .
+epos:participantMultiplicityMin a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:ParticipantMultiplicity ; rdfs:range xsd:integer .
+epos:participantMultiplicityMax a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:ParticipantMultiplicity ; rdfs:range xsd:integer .
+epos:timeCycle a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:TimerEventDefinition ; rdfs:range xsd:string .
+epos:timeDuration a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:TimerEventDefinition ; rdfs:range xsd:string .
+epos:errorCode a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:ErrorEventDefinition ; rdfs:range xsd:string .
+epos:escalationCode a owl:DatatypeProperty, owl:FunctionalProperty ; rdfs:domain epos:EscalationEventDefinition ; rdfs:range xsd:string .
+
+epos:dexpi_pid_fmea a owl:NamedIndividual, epos:ProjectUmbrella ; epos:bpmnId "dexpi_pid_fmea" ; epos:bpmnName "dexpi-pid-fmea" ; epos:eposVersion "5.1" ; epos:containsProcessGroup epos:grp_core ; epos:containsProcessGroup epos:grp_governance .
+epos:grp_core a owl:NamedIndividual, epos:ProcessGroup ; epos:bpmnId "grp_core" ; epos:bpmnName "Core Enterprise Process" ; epos:mappingStatus "Tool_Specific" ; epos:isContainedInProjectUmbrella epos:dexpi_pid_fmea ; epos:containsProcess epos:proc_root .
+epos:grp_governance a owl:NamedIndividual, epos:ProcessGroup ; epos:bpmnId "grp_governance" ; epos:bpmnName "Governance & Risk" ; epos:mappingStatus "Tool_Specific" ; epos:isContainedInProjectUmbrella epos:dexpi_pid_fmea .
+epos:proc_root a owl:NamedIndividual, epos:BpmnProcess ; epos:bpmnId "proc_root" ; epos:bpmnName "dexpi-pid-fmea" ; epos:isExecutable false ; epos:processType "None" ; epos:belongsToProcessGroup epos:grp_core ; epos:hasLaneSet epos:LaneSet_1 .
+epos:LaneSet_1 a owl:NamedIndividual, epos:LaneSet ; epos:bpmnId "LaneSet_1" ; epos:laneSetOfProcess epos:Process_DEXPI_FMEA ; epos:hasLane epos:Lane_Process ; epos:hasLane epos:Lane_FailureModes ; epos:hasLane epos:Lane_Safeguards .
+
+epos:Participant_DEXPI_FMEA a owl:NamedIndividual, epos:ParticipantPool ; epos:bpmnId "Participant_DEXPI_FMEA" ; epos:bpmnName "PFMEA Workflow: DEXPI Example P&ID (123/A93 - System X123)" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root .
+epos:StartEvent_1 a owl:NamedIndividual, epos:NoneStartEvent ; epos:bpmnId "StartEvent_1" ; epos:bpmnName "Inlet MNb\n(Line 47121, DN80)" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_S_P1 ; epos:assignedToLane epos:Lane_Process .
+epos:Task_P4711 a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_P4711" ; epos:bpmnName "Step 1: Pump Fluid\nCentrifugal Pump P4711\n(200 m3/h, 10 m, 60 kW)" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_P1_H1 ; epos:hasOutgoingSequenceFlow epos:Flow_P1_FM ; epos:assignedToLane epos:Lane_Process .
+epos:Task_H1007 a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_H1007" ; epos:bpmnName "Step 2: Heat/Cool MNb\nPlate HX H1007\n(313 kW, WKa/WKb)" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_H1_T1 ; epos:hasOutgoingSequenceFlow epos:Flow_H1_FM ; epos:assignedToLane epos:Lane_Process .
+epos:Task_T4750 a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_T4750" ; epos:bpmnName "Step 3: Buffer & Store\nTank T4750 (26 m3)\n(-0.1 to 0.1 barg)" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_T1_P2 ; epos:hasOutgoingSequenceFlow epos:Flow_T1_FM ; epos:assignedToLane epos:Lane_Process .
+epos:Task_P4712 a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_P4712" ; epos:bpmnName "Step 4: Boost Pressure\nReciprocating Pump P4712\n(420 m3/h, 40 m, 84 kW)" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_P2_H2 ; epos:hasOutgoingSequenceFlow epos:Flow_P2_FM ; epos:assignedToLane epos:Lane_Process .
+epos:Task_H1008 a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_H1008" ; epos:bpmnName "Step 5: Thermal Conditioning\nTubular HX H1008\n(313 kW, QSa/QSb)" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_H2_End ; epos:hasOutgoingSequenceFlow epos:Flow_H2_FM ; epos:assignedToLane epos:Lane_Process .
+epos:EndEvent_1 a owl:NamedIndividual, epos:NoneEndEvent ; epos:bpmnId "EndEvent_1" ; epos:bpmnName "Outlet MNc\n(Line 47126, DN50)" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:assignedToLane epos:Lane_Process .
+epos:Task_FM_P4711 a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_FM_P4711" ; epos:bpmnName "FM-1 (P4711):\n• Seal leak / Cavitation\n• Loss of flow / Deadhead\nEffect: Starvation of H1007" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_FM1_Ctrl ; epos:assignedToLane epos:Lane_FailureModes .
+epos:Task_FM_H1007 a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_FM_H1007" ; epos:bpmnName "FM-2 (H1007):\n• Gasket/Plate breach\n• Fouling / Loss of WKa\nEffect: Off-spec temp to T4750" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_FM2_Ctrl ; epos:assignedToLane epos:Lane_FailureModes .
+epos:Task_FM_T4750 a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_FM_T4750" ; epos:bpmnName "FM-3 (T4750):\n• Overpressure (>0.1 barg)\n• Vacuum collapse (<-0.1 barg)\nEffect: Vessel rupture/buckling" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_FM3_Ctrl ; epos:assignedToLane epos:Lane_FailureModes .
+epos:Task_FM_P4712 a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_FM_P4712" ; epos:bpmnName "FM-4 (P4712):\n• Discharge overpressure\n• Check valve 75SA21 failure\nEffect: Backflow / Pipe burst" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_FM4_Ctrl ; epos:assignedToLane epos:Lane_FailureModes .
+epos:Task_FM_H1008 a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_FM_H1008" ; epos:bpmnName "FM-5 (H1008):\n• Tube rupture (QSa/QSb)\n• Overheating (>100 °C)\nEffect: Cross-contamination" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_FM5_Ctrl ; epos:assignedToLane epos:Lane_FailureModes .
+epos:Task_Ctrl_P4711 a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_Ctrl_P4711" ; epos:bpmnName "Controls (P4711):\n• Casing Pmax 60 barg\n• 1.4306/1.4308 alloy\n• Gap: Add suction/disch PI" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_C1_Gw ; epos:assignedToLane epos:Lane_Safeguards .
+epos:Task_Ctrl_H1007 a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_Ctrl_H1007" ; epos:bpmnName "Controls (H1007):\n• Fail-Close Valve HV4750.01\n• Hand Switch HS 4750.01\n• Gap: Add outlet TI" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_C2_Gw ; epos:assignedToLane epos:Lane_Safeguards .
+epos:Task_Ctrl_T4750 a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_Ctrl_T4750" ; epos:bpmnName "Controls (T4750):\n• TICSA 4750.03 alarm/trip\n• Actuates Fail-Open TV4750.03\n• Gap: Add PVRV & Level LISA" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_C3_Gw ; epos:assignedToLane epos:Lane_Safeguards .
+epos:Task_Ctrl_P4712 a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_Ctrl_P4712" ; epos:bpmnName "Controls (P4712):\n• Safety Valve SV 104.01 (6 barg)\n• PI 4712.01 & PICSA 4712.02\n• Fail-Close PV4712.02" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_C4_Gw ; epos:assignedToLane epos:Lane_Safeguards .
+epos:Task_Ctrl_H1008 a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_Ctrl_H1008" ; epos:bpmnName "Controls (H1008):\n• Fail-Open Valve TV4750.03\n• TICSA 4750.03 feedback\n• Insulation Q80 (47127)" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_C5_Gw ; epos:assignedToLane epos:Lane_Safeguards .
+epos:Gateway_Risk a owl:NamedIndividual, epos:ExclusiveGateway ; epos:bpmnId "Gateway_Risk" ; epos:bpmnName "Unmitigated High Risk\n(T4750 / P4711 Gaps)?" ; epos:eposVersion "5.1" ; epos:mappingStatus "Normative_Sample" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_Risk_Yes ; epos:hasOutgoingSequenceFlow epos:Flow_Risk_No ; epos:assignedToLane epos:Lane_Safeguards .
+epos:Task_ActionPlan a owl:NamedIndividual, epos:AbstractTask ; epos:bpmnId "Task_ActionPlan" ; epos:bpmnName "Recommended FMEA Actions:\n1. Install PVRV & LISA on T4750\n2. Interlock P4711/P4712 on Low Level\n3. Verify SV 104.01 set at 6 barg" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:hasOutgoingSequenceFlow epos:Flow_Act_Gw ; epos:assignedToLane epos:Lane_Safeguards .
+epos:Lane_Process a owl:NamedIndividual, epos:Lane ; epos:bpmnId "Lane_Process" ; epos:bpmnName "1. Process Flow & Equipment (P&ID Sequence)" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:inLaneSet epos:LaneSet_1 ; epos:flowsNodeRef epos:StartEvent_1 ; epos:flowsNodeRef epos:Task_P4711 ; epos:flowsNodeRef epos:Task_H1007 ; epos:flowsNodeRef epos:Task_T4750 ; epos:flowsNodeRef epos:Task_P4712 ; epos:flowsNodeRef epos:Task_H1008 ; epos:flowsNodeRef epos:EndEvent_1 .
+epos:Lane_FailureModes a owl:NamedIndividual, epos:Lane ; epos:bpmnId "Lane_FailureModes" ; epos:bpmnName "2. Potential Failure Modes & Effects (FMEA)" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:inLaneSet epos:LaneSet_1 ; epos:flowsNodeRef epos:Task_FM_P4711 ; epos:flowsNodeRef epos:Task_FM_H1007 ; epos:flowsNodeRef epos:Task_FM_T4750 ; epos:flowsNodeRef epos:Task_FM_P4712 ; epos:flowsNodeRef epos:Task_FM_H1008 .
+epos:Lane_Safeguards a owl:NamedIndividual, epos:Lane ; epos:bpmnId "Lane_Safeguards" ; epos:bpmnName "3. Detection Controls & Mitigation Actions" ; epos:eposVersion "5.1" ; epos:mappingStatus "Completed_v5.1" ; epos:isFlowElementOf epos:proc_root ; epos:inLaneSet epos:LaneSet_1 ; epos:flowsNodeRef epos:Task_Ctrl_P4711 ; epos:flowsNodeRef epos:Task_Ctrl_H1007 ; epos:flowsNodeRef epos:Task_Ctrl_T4750 ; epos:flowsNodeRef epos:Task_Ctrl_P4712 ; epos:flowsNodeRef epos:Task_Ctrl_H1008 ; epos:flowsNodeRef epos:Gateway_Risk ; epos:flowsNodeRef epos:Task_ActionPlan .
+epos:Flow_S_P1 a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_S_P1" ; epos:hasSourceRef epos:StartEvent_1 ; epos:hasTargetRef epos:Task_P4711 .
+epos:Flow_P1_H1 a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_P1_H1" ; epos:hasSourceRef epos:Task_P4711 ; epos:hasTargetRef epos:Task_H1007 .
+epos:Flow_H1_T1 a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_H1_T1" ; epos:hasSourceRef epos:Task_H1007 ; epos:hasTargetRef epos:Task_T4750 .
+epos:Flow_T1_P2 a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_T1_P2" ; epos:hasSourceRef epos:Task_T4750 ; epos:hasTargetRef epos:Task_P4712 .
+epos:Flow_P2_H2 a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_P2_H2" ; epos:hasSourceRef epos:Task_P4712 ; epos:hasTargetRef epos:Task_H1008 .
+epos:Flow_H2_End a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_H2_End" ; epos:hasSourceRef epos:Task_H1008 ; epos:hasTargetRef epos:Gateway_Risk .
+epos:Flow_P1_FM a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_P1_FM" ; epos:hasSourceRef epos:Task_P4711 ; epos:hasTargetRef epos:Task_FM_P4711 .
+epos:Flow_H1_FM a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_H1_FM" ; epos:hasSourceRef epos:Task_H1007 ; epos:hasTargetRef epos:Task_FM_H1007 .
+epos:Flow_T1_FM a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_T1_FM" ; epos:hasSourceRef epos:Task_T4750 ; epos:hasTargetRef epos:Task_FM_T4750 .
+epos:Flow_P2_FM a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_P2_FM" ; epos:hasSourceRef epos:Task_P4712 ; epos:hasTargetRef epos:Task_FM_P4712 .
+epos:Flow_H2_FM a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_H2_FM" ; epos:hasSourceRef epos:Task_H1008 ; epos:hasTargetRef epos:Task_FM_H1008 .
+epos:Flow_FM1_Ctrl a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_FM1_Ctrl" ; epos:hasSourceRef epos:Task_FM_P4711 ; epos:hasTargetRef epos:Task_Ctrl_P4711 .
+epos:Flow_FM2_Ctrl a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_FM2_Ctrl" ; epos:hasSourceRef epos:Task_FM_H1007 ; epos:hasTargetRef epos:Task_Ctrl_H1007 .
+epos:Flow_FM3_Ctrl a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_FM3_Ctrl" ; epos:hasSourceRef epos:Task_FM_T4750 ; epos:hasTargetRef epos:Task_Ctrl_T4750 .
+epos:Flow_FM4_Ctrl a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_FM4_Ctrl" ; epos:hasSourceRef epos:Task_FM_P4712 ; epos:hasTargetRef epos:Task_Ctrl_P4712 .
+epos:Flow_FM5_Ctrl a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_FM5_Ctrl" ; epos:hasSourceRef epos:Task_FM_H1008 ; epos:hasTargetRef epos:Task_Ctrl_H1008 .
+epos:Flow_C1_Gw a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_C1_Gw" ; epos:hasSourceRef epos:Task_Ctrl_P4711 ; epos:hasTargetRef epos:Gateway_Risk .
+epos:Flow_C2_Gw a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_C2_Gw" ; epos:hasSourceRef epos:Task_Ctrl_H1007 ; epos:hasTargetRef epos:Gateway_Risk .
+epos:Flow_C3_Gw a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_C3_Gw" ; epos:hasSourceRef epos:Task_Ctrl_T4750 ; epos:hasTargetRef epos:Gateway_Risk .
+epos:Flow_C4_Gw a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_C4_Gw" ; epos:hasSourceRef epos:Task_Ctrl_P4712 ; epos:hasTargetRef epos:Gateway_Risk .
+epos:Flow_C5_Gw a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_C5_Gw" ; epos:hasSourceRef epos:Task_Ctrl_H1008 ; epos:hasTargetRef epos:Gateway_Risk .
+epos:Flow_Risk_Yes a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_Risk_Yes" ; epos:hasSourceRef epos:Gateway_Risk ; epos:hasTargetRef epos:Task_ActionPlan .
+epos:Flow_Act_Gw a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_Act_Gw" ; epos:hasSourceRef epos:Task_ActionPlan ; epos:hasTargetRef epos:Gateway_Risk .
+epos:Flow_Risk_No a owl:NamedIndividual, epos:SequenceFlow ; epos:bpmnId "Flow_Risk_No" ; epos:hasSourceRef epos:Gateway_Risk ; epos:hasTargetRef epos:EndEvent_1 .

@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Definitions_DEXPI_FMEA" targetNamespace="http://bpmn.io/schema/bpmn" exporter="Camunda Modeler" exporterVersion="5.48.0">
+  <bpmn:collaboration id="Collaboration_DEXPI_FMEA">
+    <bpmn:participant id="Participant_DEXPI_FMEA" name="PFMEA Workflow: DEXPI Example P&#38;ID (123/A93 - System X123)" processRef="Process_DEXPI_FMEA" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_DEXPI_FMEA" name="PFMEA Process for P4711, H1007, T4750, P4712, H1008" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_1">
+      <bpmn:lane id="Lane_Process" name="1. Process Flow &#38; Equipment (P&#38;ID Sequence)">
+        <bpmn:flowNodeRef>StartEvent_1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_P4711</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_H1007</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_T4750</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_P4712</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_H1008</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_FailureModes" name="2. Potential Failure Modes &#38; Effects (FMEA)">
+        <bpmn:flowNodeRef>Task_FM_P4711</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_FM_H1007</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_FM_T4750</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_FM_P4712</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_FM_H1008</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Safeguards" name="3. Detection Controls &#38; Mitigation Actions">
+        <bpmn:flowNodeRef>Task_Ctrl_P4711</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Ctrl_H1007</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Ctrl_T4750</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Ctrl_P4712</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Ctrl_H1008</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Risk</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ActionPlan</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_1" name="Inlet MNb&#10;(Line 47121, DN80)">
+      <bpmn:outgoing>Flow_S_P1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:task id="Task_P4711" name="Step 1: Pump Fluid&#10;Centrifugal Pump P4711&#10;(200 m3/h, 10 m, 60 kW)">
+      <bpmn:incoming>Flow_S_P1</bpmn:incoming>
+      <bpmn:outgoing>Flow_P1_H1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_P1_FM</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_H1007" name="Step 2: Heat/Cool MNb&#10;Plate HX H1007&#10;(313 kW, WKa/WKb)">
+      <bpmn:incoming>Flow_P1_H1</bpmn:incoming>
+      <bpmn:outgoing>Flow_H1_T1</bpmn:outgoing>
+      <bpmn:outgoing>Flow_H1_FM</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_T4750" name="Step 3: Buffer &#38; Store&#10;Tank T4750 (26 m3)&#10;(-0.1 to 0.1 barg)">
+      <bpmn:incoming>Flow_H1_T1</bpmn:incoming>
+      <bpmn:outgoing>Flow_T1_P2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_T1_FM</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_P4712" name="Step 4: Boost Pressure&#10;Reciprocating Pump P4712&#10;(420 m3/h, 40 m, 84 kW)">
+      <bpmn:incoming>Flow_T1_P2</bpmn:incoming>
+      <bpmn:outgoing>Flow_P2_H2</bpmn:outgoing>
+      <bpmn:outgoing>Flow_P2_FM</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_H1008" name="Step 5: Thermal Conditioning&#10;Tubular HX H1008&#10;(313 kW, QSa/QSb)">
+      <bpmn:incoming>Flow_P2_H2</bpmn:incoming>
+      <bpmn:outgoing>Flow_H2_End</bpmn:outgoing>
+      <bpmn:outgoing>Flow_H2_FM</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:endEvent id="EndEvent_1" name="Outlet MNc&#10;(Line 47126, DN50)">
+      <bpmn:incoming>Flow_Risk_No</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:task id="Task_FM_P4711" name="FM-1 (P4711):&#10;• Seal leak / Cavitation&#10;• Loss of flow / Deadhead&#10;Effect: Starvation of H1007">
+      <bpmn:incoming>Flow_P1_FM</bpmn:incoming>
+      <bpmn:outgoing>Flow_FM1_Ctrl</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_FM_H1007" name="FM-2 (H1007):&#10;• Gasket/Plate breach&#10;• Fouling / Loss of WKa&#10;Effect: Off-spec temp to T4750">
+      <bpmn:incoming>Flow_H1_FM</bpmn:incoming>
+      <bpmn:outgoing>Flow_FM2_Ctrl</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_FM_T4750" name="FM-3 (T4750):&#10;• Overpressure (&#62;0.1 barg)&#10;• Vacuum collapse (&#60;-0.1 barg)&#10;Effect: Vessel rupture/buckling">
+      <bpmn:incoming>Flow_T1_FM</bpmn:incoming>
+      <bpmn:outgoing>Flow_FM3_Ctrl</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_FM_P4712" name="FM-4 (P4712):&#10;• Discharge overpressure&#10;• Check valve 75SA21 failure&#10;Effect: Backflow / Pipe burst">
+      <bpmn:incoming>Flow_P2_FM</bpmn:incoming>
+      <bpmn:outgoing>Flow_FM4_Ctrl</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_FM_H1008" name="FM-5 (H1008):&#10;• Tube rupture (QSa/QSb)&#10;• Overheating (&#62;100 °C)&#10;Effect: Cross-contamination">
+      <bpmn:incoming>Flow_H2_FM</bpmn:incoming>
+      <bpmn:outgoing>Flow_FM5_Ctrl</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Ctrl_P4711" name="Controls (P4711):&#10;• Casing Pmax 60 barg&#10;• 1.4306/1.4308 alloy&#10;• Gap: Add suction/disch PI">
+      <bpmn:incoming>Flow_FM1_Ctrl</bpmn:incoming>
+      <bpmn:outgoing>Flow_C1_Gw</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Ctrl_H1007" name="Controls (H1007):&#10;• Fail-Close Valve HV4750.01&#10;• Hand Switch HS 4750.01&#10;• Gap: Add outlet TI">
+      <bpmn:incoming>Flow_FM2_Ctrl</bpmn:incoming>
+      <bpmn:outgoing>Flow_C2_Gw</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Ctrl_T4750" name="Controls (T4750):&#10;• TICSA 4750.03 alarm/trip&#10;• Actuates Fail-Open TV4750.03&#10;• Gap: Add PVRV &#38; Level LISA">
+      <bpmn:incoming>Flow_FM3_Ctrl</bpmn:incoming>
+      <bpmn:outgoing>Flow_C3_Gw</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Ctrl_P4712" name="Controls (P4712):&#10;• Safety Valve SV 104.01 (6 barg)&#10;• PI 4712.01 &#38; PICSA 4712.02&#10;• Fail-Close PV4712.02">
+      <bpmn:incoming>Flow_FM4_Ctrl</bpmn:incoming>
+      <bpmn:outgoing>Flow_C4_Gw</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:task id="Task_Ctrl_H1008" name="Controls (H1008):&#10;• Fail-Open Valve TV4750.03&#10;• TICSA 4750.03 feedback&#10;• Insulation Q80 (47127)">
+      <bpmn:incoming>Flow_FM5_Ctrl</bpmn:incoming>
+      <bpmn:outgoing>Flow_C5_Gw</bpmn:outgoing>
+    </bpmn:task>
+    <bpmn:exclusiveGateway id="Gateway_Risk" name="Unmitigated High Risk&#10;(T4750 / P4711 Gaps)?">
+      <bpmn:incoming>Flow_H2_End</bpmn:incoming>
+      <bpmn:incoming>Flow_C1_Gw</bpmn:incoming>
+      <bpmn:incoming>Flow_C2_Gw</bpmn:incoming>
+      <bpmn:incoming>Flow_C3_Gw</bpmn:incoming>
+      <bpmn:incoming>Flow_C4_Gw</bpmn:incoming>
+      <bpmn:incoming>Flow_C5_Gw</bpmn:incoming>
+      <bpmn:outgoing>Flow_Risk_Yes</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Risk_No</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:sequenceFlow id="Flow_S_P1" sourceRef="StartEvent_1" targetRef="Task_P4711" />
+    <bpmn:sequenceFlow id="Flow_P1_H1" sourceRef="Task_P4711" targetRef="Task_H1007" />
+    <bpmn:sequenceFlow id="Flow_H1_T1" sourceRef="Task_H1007" targetRef="Task_T4750" />
+    <bpmn:sequenceFlow id="Flow_T1_P2" sourceRef="Task_T4750" targetRef="Task_P4712" />
+    <bpmn:sequenceFlow id="Flow_P2_H2" sourceRef="Task_P4712" targetRef="Task_H1008" />
+    <bpmn:sequenceFlow id="Flow_H2_End" sourceRef="Task_H1008" targetRef="Gateway_Risk" />
+    <bpmn:sequenceFlow id="Flow_P1_FM" sourceRef="Task_P4711" targetRef="Task_FM_P4711" />
+    <bpmn:sequenceFlow id="Flow_H1_FM" sourceRef="Task_H1007" targetRef="Task_FM_H1007" />
+    <bpmn:sequenceFlow id="Flow_T1_FM" sourceRef="Task_T4750" targetRef="Task_FM_T4750" />
+    <bpmn:sequenceFlow id="Flow_P2_FM" sourceRef="Task_P4712" targetRef="Task_FM_P4712" />
+    <bpmn:sequenceFlow id="Flow_H2_FM" sourceRef="Task_H1008" targetRef="Task_FM_H1008" />
+    <bpmn:sequenceFlow id="Flow_FM1_Ctrl" sourceRef="Task_FM_P4711" targetRef="Task_Ctrl_P4711" />
+    <bpmn:sequenceFlow id="Flow_FM2_Ctrl" sourceRef="Task_FM_H1007" targetRef="Task_Ctrl_H1007" />
+    <bpmn:sequenceFlow id="Flow_FM3_Ctrl" sourceRef="Task_FM_T4750" targetRef="Task_Ctrl_T4750" />
+    <bpmn:sequenceFlow id="Flow_FM4_Ctrl" sourceRef="Task_FM_P4712" targetRef="Task_Ctrl_P4712" />
+    <bpmn:sequenceFlow id="Flow_FM5_Ctrl" sourceRef="Task_FM_H1008" targetRef="Task_Ctrl_H1008" />
+    <bpmn:sequenceFlow id="Flow_C1_Gw" sourceRef="Task_Ctrl_P4711" targetRef="Gateway_Risk" />
+    <bpmn:sequenceFlow id="Flow_C2_Gw" sourceRef="Task_Ctrl_H1007" targetRef="Gateway_Risk" />
+    <bpmn:sequenceFlow id="Flow_C3_Gw" sourceRef="Task_Ctrl_T4750" targetRef="Gateway_Risk" />
+    <bpmn:sequenceFlow id="Flow_C4_Gw" sourceRef="Task_Ctrl_P4712" targetRef="Gateway_Risk" />
+    <bpmn:sequenceFlow id="Flow_C5_Gw" sourceRef="Task_Ctrl_H1008" targetRef="Gateway_Risk" />
+    <bpmn:sequenceFlow id="Flow_Risk_Yes" name="Yes (AP = High)" sourceRef="Gateway_Risk" targetRef="Task_ActionPlan" />
+    <bpmn:sequenceFlow id="Flow_Act_Gw" name="Re-evaluate" sourceRef="Task_ActionPlan" targetRef="Gateway_Risk" />
+    <bpmn:sequenceFlow id="Flow_Risk_No" name="No (AP = Low)" sourceRef="Gateway_Risk" targetRef="EndEvent_1" />
+    <bpmn:task id="Task_ActionPlan" name="Recommended FMEA Actions:&#10;1. Install PVRV &#38; LISA on T4750&#10;2. Interlock P4711/P4712 on Low Level&#10;3. Verify SV 104.01 set at 6 barg">
+      <bpmn:incoming>Flow_Risk_Yes</bpmn:incoming>
+      <bpmn:outgoing>Flow_Act_Gw</bpmn:outgoing>
+    </bpmn:task>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_1">
+    <bpmndi:BPMNPlane id="BPMNPlane_1" bpmnElement="Collaboration_DEXPI_FMEA">
+      <bpmndi:BPMNShape id="Participant_DEXPI_FMEA_di" bpmnElement="Participant_DEXPI_FMEA" isHorizontal="true">
+        <dc:Bounds x="120" y="60" width="1360" height="690" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Safeguards_di" bpmnElement="Lane_Safeguards" isHorizontal="true">
+        <dc:Bounds x="150" y="400" width="1330" height="350" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_FailureModes_di" bpmnElement="Lane_FailureModes" isHorizontal="true">
+        <dc:Bounds x="150" y="230" width="1330" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Process_di" bpmnElement="Lane_Process" isHorizontal="true">
+        <dc:Bounds x="150" y="60" width="1330" height="170" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_1_di" bpmnElement="StartEvent_1">
+        <dc:Bounds x="192" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="168" y="165" width="84" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_P4711_di" bpmnElement="Task_P4711">
+        <dc:Bounds x="270" y="100" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_H1007_di" bpmnElement="Task_H1007">
+        <dc:Bounds x="450" y="100" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_T4750_di" bpmnElement="Task_T4750">
+        <dc:Bounds x="630" y="100" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_P4712_di" bpmnElement="Task_P4712">
+        <dc:Bounds x="810" y="100" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_H1008_di" bpmnElement="Task_H1008">
+        <dc:Bounds x="990" y="100" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_1_di" bpmnElement="EndEvent_1">
+        <dc:Bounds x="1392" y="122" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1379" y="70" width="62" height="40" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_FM_P4711_di" bpmnElement="Task_FM_P4711">
+        <dc:Bounds x="270" y="275" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_FM_H1007_di" bpmnElement="Task_FM_H1007">
+        <dc:Bounds x="450" y="275" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_FM_T4750_di" bpmnElement="Task_FM_T4750">
+        <dc:Bounds x="630" y="275" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_FM_P4712_di" bpmnElement="Task_FM_P4712">
+        <dc:Bounds x="810" y="275" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_FM_H1008_di" bpmnElement="Task_FM_H1008">
+        <dc:Bounds x="990" y="275" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Ctrl_P4711_di" bpmnElement="Task_Ctrl_P4711">
+        <dc:Bounds x="270" y="430" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Ctrl_H1007_di" bpmnElement="Task_Ctrl_H1007">
+        <dc:Bounds x="450" y="430" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Ctrl_T4750_di" bpmnElement="Task_Ctrl_T4750">
+        <dc:Bounds x="630" y="430" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Ctrl_P4712_di" bpmnElement="Task_Ctrl_P4712">
+        <dc:Bounds x="810" y="430" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Ctrl_H1008_di" bpmnElement="Task_Ctrl_H1008">
+        <dc:Bounds x="990" y="430" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Risk_di" bpmnElement="Gateway_Risk" isMarkerVisible="true">
+        <dc:Bounds x="1195" y="445" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1237" y="483" width="85" height="53" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ActionPlan_di" bpmnElement="Task_ActionPlan">
+        <dc:Bounds x="1230" y="620" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_S_P1_di" bpmnElement="Flow_S_P1">
+        <di:waypoint x="228" y="140" />
+        <di:waypoint x="270" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P1_H1_di" bpmnElement="Flow_P1_H1">
+        <di:waypoint x="410" y="140" />
+        <di:waypoint x="450" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_H1_T1_di" bpmnElement="Flow_H1_T1">
+        <di:waypoint x="590" y="140" />
+        <di:waypoint x="630" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_T1_P2_di" bpmnElement="Flow_T1_P2">
+        <di:waypoint x="770" y="140" />
+        <di:waypoint x="810" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2_H2_di" bpmnElement="Flow_P2_H2">
+        <di:waypoint x="950" y="140" />
+        <di:waypoint x="990" y="140" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_H2_End_di" bpmnElement="Flow_H2_End">
+        <di:waypoint x="1130" y="140" />
+        <di:waypoint x="1220" y="140" />
+        <di:waypoint x="1220" y="445" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P1_FM_di" bpmnElement="Flow_P1_FM">
+        <di:waypoint x="340" y="180" />
+        <di:waypoint x="340" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_H1_FM_di" bpmnElement="Flow_H1_FM">
+        <di:waypoint x="520" y="180" />
+        <di:waypoint x="520" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_T1_FM_di" bpmnElement="Flow_T1_FM">
+        <di:waypoint x="700" y="180" />
+        <di:waypoint x="700" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_P2_FM_di" bpmnElement="Flow_P2_FM">
+        <di:waypoint x="880" y="180" />
+        <di:waypoint x="880" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_H2_FM_di" bpmnElement="Flow_H2_FM">
+        <di:waypoint x="1060" y="180" />
+        <di:waypoint x="1060" y="275" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_FM1_Ctrl_di" bpmnElement="Flow_FM1_Ctrl">
+        <di:waypoint x="340" y="355" />
+        <di:waypoint x="340" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_FM2_Ctrl_di" bpmnElement="Flow_FM2_Ctrl">
+        <di:waypoint x="520" y="355" />
+        <di:waypoint x="520" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_FM3_Ctrl_di" bpmnElement="Flow_FM3_Ctrl">
+        <di:waypoint x="700" y="355" />
+        <di:waypoint x="700" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_FM4_Ctrl_di" bpmnElement="Flow_FM4_Ctrl">
+        <di:waypoint x="880" y="355" />
+        <di:waypoint x="880" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_FM5_Ctrl_di" bpmnElement="Flow_FM5_Ctrl">
+        <di:waypoint x="1060" y="355" />
+        <di:waypoint x="1060" y="430" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_C1_Gw_di" bpmnElement="Flow_C1_Gw">
+        <di:waypoint x="340" y="510" />
+        <di:waypoint x="340" y="525" />
+        <di:waypoint x="1205" y="525" />
+        <di:waypoint x="1205" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_C2_Gw_di" bpmnElement="Flow_C2_Gw">
+        <di:waypoint x="520" y="510" />
+        <di:waypoint x="520" y="525" />
+        <di:waypoint x="1205" y="525" />
+        <di:waypoint x="1205" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_C3_Gw_di" bpmnElement="Flow_C3_Gw">
+        <di:waypoint x="700" y="510" />
+        <di:waypoint x="700" y="525" />
+        <di:waypoint x="1205" y="525" />
+        <di:waypoint x="1205" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_C4_Gw_di" bpmnElement="Flow_C4_Gw">
+        <di:waypoint x="880" y="510" />
+        <di:waypoint x="880" y="525" />
+        <di:waypoint x="1205" y="525" />
+        <di:waypoint x="1205" y="480" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_C5_Gw_di" bpmnElement="Flow_C5_Gw">
+        <di:waypoint x="1130" y="470" />
+        <di:waypoint x="1195" y="470" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Risk_Yes_di" bpmnElement="Flow_Risk_Yes">
+        <di:waypoint x="1220" y="495" />
+        <di:waypoint x="1220" y="560" />
+        <di:waypoint x="1310" y="560" />
+        <di:waypoint x="1310" y="620" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1210" y="563" width="79" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Act_Gw_di" bpmnElement="Flow_Act_Gw">
+        <di:waypoint x="1230" y="660" />
+        <di:waypoint x="1150" y="660" />
+        <di:waypoint x="1150" y="470" />
+        <di:waypoint x="1195" y="470" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1089" y="605" width="60" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Risk_No_di" bpmnElement="Flow_Risk_No">
+        <di:waypoint x="1235" y="455" />
+        <di:waypoint x="1410" y="455" />
+        <di:waypoint x="1410" y="158" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1324" y="437" width="72" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
