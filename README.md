@@ -103,7 +103,7 @@ flowchart TD
 
 - **Latest Workbench Build (v8.0):** `enterprise_process_ontology_studio_v8_SKOS_OWL_Layouts.html`
 - **Previous Workbench Build (v5):** `enterprise_process_ontology_studio_v5_BPMN_import.html`
-- **Sample Files:** `dexpi-pid-fmea.bpmn` and `dexpi-pid-fmea.ttl`
+- **Sample Files:** `dexpi-pid-fmea.bpmn` - `dexpi-pid-fmea.ttl` - `Tennessee_Eastman_Process.bpmn`
 
 ---
 
