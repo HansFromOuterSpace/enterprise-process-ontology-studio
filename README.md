@@ -1,6 +1,6 @@
 <img width="1919" height="1028" alt="image" src="https://github.com/user-attachments/assets/a92c26f7-7e8a-4ca3-8c0a-1826534c802e" />
 
-# Enterprise Process Ontology Studio — EPOS (BPMN Import Fork)
+# Enterprise Process Ontology Studio — EPOS (BPMN Import Fork) with DEXPI Process-to-SKOS unidirectional mapping
 
 ![Version](https://img.shields.io/badge/version-v8.0-0ea5e9)
 ![Standard](https://img.shields.io/badge/standard-BPMN%202.0%20%7C%20DEXPI%202.0-10b981)
